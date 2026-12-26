@@ -570,7 +570,7 @@ A one-page portfolio I built for my sister. One HTML file, one CSS file, self-ho
 
 <div align="center">
 
-**Dev experiments, homelab builds, golf rounds, and life with Franklin 🐕**
+**Dev experiments, homelab builds, golf rounds, and favorite moments with Franklin 🐕**
 
 <a href="https://youtube.com/@travisjneuman"><img src="https://img.shields.io/badge/@travisjneuman-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="32" alt="YouTube"></a>
 <a href="https://x.com/travisjneuman"><img src="https://img.shields.io/badge/@travisjneuman-000000?style=for-the-badge&logo=x&logoColor=white" height="38" alt="X"></a>
