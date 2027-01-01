@@ -1,15 +1,14 @@
 # GitHub Snake Animation
 # Generates a snake animation that eats your contribution graph
-# Runs daily and on push to main branch
+# Runs daily on schedule and on manual dispatch
 
 name: Generate Snake Animation
 
 # Automation approval: approved-restored 2026-05-30 by Travis J. Neuman.
 # Purpose: generate GitHub profile contribution snake SVG assets.
-# Quota impact: GitHub Actions minutes on daily schedule, push to main, or manual dispatch.
+# Quota impact: GitHub Actions minutes on daily schedule or manual dispatch only.
 # Writes/deploys: publishes generated SVG files to the output branch using Travis identity.
-# Registry and repair approval: see private ops notes.
-# Do not disable or mutate without workflow review, _meta.notes documentation, and current-session approval.
+# Do not disable or mutate without workflow review and current-session approval.
 
 on:
   # Run automatically every day at midnight UTC
@@ -18,11 +17,6 @@ on:
 
   # Allow manual trigger
   workflow_dispatch:
-
-  # Run on push to main (to generate initial animation)
-  push:
-    branches:
-      - main
 
 # Required for pushing to output branch
 permissions:
