@@ -5,10 +5,12 @@ Up: [showcase/README.md](../../showcase/README.md) (docs front door) · Not here
 These are manual, source-only entry points. Facts sync does not render media.
 Run production only on the owner's designated media host through its private
 job runner, which sets `TJN_MEDIA_WORK` to a dated, non-repository job folder
-(`Jobs\<slug>-<yyyy-mm-dd>` under the media work root). The helpers reject
-other hosts, missing job folders, paths outside the job, symlinks, junctions,
-git checkout paths and existing outputs. They never write into the repository
-or the owner's synced storage.
+(`Jobs/<slug>-<yyyy-mm-dd>` under the media work root). Set optional
+`TJN_MEDIA_HOST` and `TJN_MEDIA_WORK_ROOT` to pin a specific hostname and work
+root; when `TJN_MEDIA_WORK_ROOT` is omitted, the parent folder must be named
+`Jobs`. The helpers reject host/root mismatches, missing job folders, paths
+outside the job, symlinks, junctions, git checkout paths and existing outputs.
+They never write into the repository or the owner's synced storage.
 
 Publish helper source before using it for production. The helpers read
 `showcase/projects.json` relative to their source location, not their working

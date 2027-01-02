@@ -1,7 +1,9 @@
 // Small, shared file guards for the two card media entry points. No rendering here.
 import { lstatSync, readFileSync, realpathSync, writeFileSync, mkdirSync } from "node:fs";
 import { hostname } from "node:os";
-import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
+import { basename, dirname, isAbsolute, relative, resolve, sep } from "node:path";
+
+const samePath = (a, b) => (process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b);
 
 function statOrMissing(file) {
   try { return lstatSync(file); }
@@ -9,17 +11,39 @@ function statOrMissing(file) {
 }
 
 export function mediaWork() {
-  if (process.platform !== "win32" || hostname().toUpperCase() !== "TJN-DESK") {
-    throw new Error("Card media runs only on TJN-DESK through desk-run.ps1.");
+  if (process.env.TJN_MEDIA_HOST !== undefined) {
+    const requiredHost = process.env.TJN_MEDIA_HOST.trim();
+    if (!requiredHost) throw new Error("TJN_MEDIA_HOST cannot be blank when set.");
+    if (hostname().toUpperCase() !== requiredHost.toUpperCase()) {
+      throw new Error("Card media runs only on the configured TJN_MEDIA_HOST.");
+    }
   }
   const work = process.env.TJN_MEDIA_WORK;
-  if (!work || !isAbsolute(work)) throw new Error("desk-run.ps1 must set TJN_MEDIA_WORK.");
+  if (!work || !isAbsolute(work)) {
+    throw new Error("The media job runner must set an absolute TJN_MEDIA_WORK path.");
+  }
   const job = resolve(work);
-  if (work.toLowerCase() !== job.toLowerCase()) {
+  if (!samePath(work, job)) {
     throw new Error("TJN_MEDIA_WORK must use its canonical lexical spelling without removed path components.");
   }
-  if (!/^D:\\LazyGolfing-Work\\Jobs\\[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2}$/i.test(job)) {
-    throw new Error("TJN_MEDIA_WORK must be a dated job under D:\\LazyGolfing-Work\\Jobs.");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2}$/i.test(basename(job))) {
+    throw new Error("TJN_MEDIA_WORK must end in a dated job folder (<slug>-<yyyy-mm-dd>).");
+  }
+  const parent = dirname(job);
+  if (process.env.TJN_MEDIA_WORK_ROOT !== undefined) {
+    const workRoot = process.env.TJN_MEDIA_WORK_ROOT;
+    if (!workRoot || !isAbsolute(workRoot)) {
+      throw new Error("TJN_MEDIA_WORK_ROOT must be an absolute path when set.");
+    }
+    const canonicalRoot = resolve(workRoot);
+    if (!samePath(workRoot, canonicalRoot)) {
+      throw new Error("TJN_MEDIA_WORK_ROOT must use its canonical lexical spelling.");
+    }
+    if (!samePath(parent, canonicalRoot)) {
+      throw new Error("TJN_MEDIA_WORK must be a direct dated job folder under TJN_MEDIA_WORK_ROOT.");
+    }
+  } else if (!/^jobs$/i.test(basename(parent))) {
+    throw new Error("TJN_MEDIA_WORK must be a dated job folder under a Jobs directory (or set TJN_MEDIA_WORK_ROOT).");
   }
   for (let dir = job; ; dir = dirname(dir)) {
     const stat = lstatSync(dir);
@@ -28,7 +52,7 @@ export function mediaWork() {
     }
     if (dirname(dir) === dir) break;
   }
-  if (realpathSync(job).toLowerCase() !== job.toLowerCase()) {
+  if (!samePath(realpathSync(job), job)) {
     throw new Error("Media job cannot resolve through a junction or alias.");
   }
   return job;
@@ -64,7 +88,7 @@ function jobPath(job, name) {
         (stat.isDirectory() && statOrMissing(resolve(current, ".git"))))) {
       throw new Error("Media paths cannot contain symlinks, junctions, git checkouts or non-directory parents.");
     }
-    if (stat && realpathSync(current).toLowerCase() !== current.toLowerCase()) {
+    if (stat && !samePath(realpathSync(current), current)) {
       throw new Error("Media paths cannot resolve outside their literal job paths.");
     }
   }

@@ -18,9 +18,8 @@ on:
   # Allow manual trigger
   workflow_dispatch:
 
-# Required for pushing to output branch
-permissions:
-  contents: write
+# Least privilege at workflow level; write scope is granted only to the publish job
+permissions: {}
 
 concurrency:
   group: profile-snake-output
@@ -30,12 +29,15 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          persist-credentials: false
 
       - name: Generate Snake Animation
         uses: Platane/snk/svg-only@v3
@@ -53,13 +55,22 @@ jobs:
           git config user.name "Travis J. Neuman"
           git config user.email "travis@neuman.dev"
           tmpdir="$(mktemp -d)"
+          trap 'rm -rf "$tmpdir"' EXIT
           cp -R dist/. "$tmpdir/"
-          git fetch origin output || true
-          if git show-ref --verify --quiet refs/remotes/origin/output; then
-            git switch --track -c output origin/output
-          else
+          repo_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          set +e
+          git ls-remote --exit-code --heads "$repo_url" output >/dev/null
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            git fetch --depth=1 "$repo_url" output
+            git switch -c output FETCH_HEAD
+          elif [ "$rc" -eq 2 ]; then
             git switch --orphan output
             git rm -rf . >/dev/null 2>&1 || true
+          else
+            echo "Failed to query remote output branch (exit $rc)." >&2
+            exit "$rc"
           fi
           cp -R "$tmpdir"/. .
           git add github-snake.svg github-snake-dark.svg
@@ -67,5 +78,5 @@ jobs:
             echo "Snake animation assets are already current."
           else
             git commit -m "Deploy snake animation"
-            git push "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" output
+            git push "$repo_url" output
           fi

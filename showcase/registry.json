@@ -146,17 +146,17 @@
       "id": "aiup",
       "facts": "aiup",
       "title": "aiup",
-      "category": "Open source · macOS tooling",
+      "category": "Open source · Dev tooling",
       "accent": [
         "#a855f7",
         "#22d3ee"
       ],
       "lines": [
-        "A local-first terminal tool manager for",
-        "AI and developer tools, with an fzf catalog."
+        "Local-first tool and fleet manager in",
+        "Rust, with a built-in terminal catalog."
       ],
       "url": "aiup.neuman.dev",
-      "alt": "aiup: local-first macOS tool manager with {m0}",
+      "alt": "aiup: local-first Rust tool and fleet manager with {m0}",
       "anchor": "#aiup",
       "metrics": [
         { "facts": "aiup", "key": "tools" },
@@ -245,7 +245,7 @@
     {
       "id": "aiup",
       "metrics": [{ "facts": "aiup", "key": "tools" }],
-      "text": "A terminal tool manager for the AI and developer tools on my Mac. It scans what's installed, keeps a reviewed catalog of {v0} tools, and lets you browse it with fzf. Nothing installs, updates, or gets removed without a review step, and the inventory never leaves your machine. The launcher checks that the runtime and catalog match before switching versions and keeps the last one for recovery. [GitHub](https://github.com/travisjneuman/aiup)"
+      "text": "A single native Rust binary for managing AI and developer tools on macOS, Linux, and Windows, on one computer or across a fleet. It scans what's installed, tracks a curated catalog of {v0} tools in a built-in Ratatui terminal UI, and keeps your inventory on your machine. Supports dry runs, npm provenance checks, Homebrew attestations, and signed self-updates. [GitHub](https://github.com/travisjneuman/aiup)"
     },
     {
       "id": "thedeadrobot",
@@ -321,7 +321,7 @@
       ],
       "project": "[aiup](#aiup)",
       "badges": "Open source",
-      "what": "A terminal tool manager for AI and developer tools on macOS, with a reviewed catalog and an fzf browser.",
+      "what": "A local-first Rust tool and fleet manager for macOS, Linux, and Windows, with a built-in terminal catalog.",
       "links": "[aiup.neuman.dev](https://aiup.neuman.dev) · [GitHub](https://github.com/travisjneuman/aiup)"
     },
     {
@@ -330,7 +330,7 @@
       ],
       "project": "[ndev.t3code](#ndevt3code)",
       "badges": "Open source",
-      "what": "My T3 Code fork that adds ChatGPT as a built-in desktop surface.",
+      "what": "Unofficial T3 Code fork tracking upstream with separable add-ons: Command Center, MCP hub, session search, and archive.",
       "links": "[Fork](https://github.com/travisjneuman/t3code) · [Original T3 Code](https://github.com/pingdotgg/t3code)"
     },
     {

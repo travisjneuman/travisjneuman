@@ -15,9 +15,13 @@ Generated regions (showcase:* and claude-counts markers) are rewritten by their 
 </div>
 
 <div align="center">
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=F7F7F7&center=true&vCenter=true&random=false&width=700&lines=Systems+Engineer+%26+IT+Professional;15%2B+years+keeping+business+systems+running;Building+the+products+%26+tools+I+run+myself)](https://git.io/typing-svg)
-
+  <a href="https://travisjneuman.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;color=F7F7F7&amp;center=true&amp;vCenter=true&amp;random=false&amp;width=700&amp;lines=Systems+Engineer+%26+IT+Professional;15%2B+years+keeping+business+systems+running;Building+the+products+%26+tools+I+run+myself" />
+      <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;color=1F2328&amp;center=true&amp;vCenter=true&amp;random=false&amp;width=700&amp;lines=Systems+Engineer+%26+IT+Professional;15%2B+years+keeping+business+systems+running;Building+the+products+%26+tools+I+run+myself" />
+      <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;color=1F2328&amp;center=true&amp;vCenter=true&amp;random=false&amp;width=700&amp;lines=Systems+Engineer+%26+IT+Professional;15%2B+years+keeping+business+systems+running;Building+the+products+%26+tools+I+run+myself" alt="Systems Engineer and IT Professional; 15+ years keeping business systems running; Building the products and tools I run myself" />
+    </picture>
+  </a>
 </div>
 
 <div align="center">
@@ -79,7 +83,7 @@ More about my work and a few case studies: [travisjneuman.com](https://travisjne
     <td width="50%">
       <a href="#aiup"><picture>
         <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/aiup-dark.svg">
-        <img src="./assets/cards/aiup-light.svg" alt="aiup: local-first macOS tool manager with 131 catalog tools" width="100%">
+        <img src="./assets/cards/aiup-light.svg" alt="aiup: local-first Rust tool and fleet manager with 300 catalog tools" width="100%">
       </picture></a>
     </td>
   </tr>
@@ -110,8 +114,8 @@ More about my work and a few case studies: [travisjneuman.com](https://travisjne
 | [ndev.learn](#ndevlearn) / [Learn Python](#learn-python) | Active · Open source | A learning hub with 20 course roadmaps, plus a full Python course built from 253 projects. | [learn.neuman.dev](https://learn.neuman.dev) · [python.learn.neuman.dev](https://python.learn.neuman.dev) · [GitHub](https://github.com/travisjneuman/ndev.learn) / [GitHub](https://github.com/travisjneuman/learn.python) |
 | [Plex Real TV](#plex-real-tv) | Active · Open source | Cable-TV style Plex playlists with commercial breaks, from a CLI, web UI, terminal UI, or desktop app. | [GitHub](https://github.com/travisjneuman/plex-real-tv) |
 | [macOS Screenshot Pipeline](#macos-screenshot-pipeline) | Active · Open source | Screenshots land in Photos as originals and on the clipboard as real PNGs, with one-key markup in Preview. | [GitHub](https://github.com/travisjneuman/macos-screenshot-pipeline) |
-| [aiup](#aiup) | Active · Open source | A terminal tool manager for AI and developer tools on macOS, with a reviewed catalog and an fzf browser. | [aiup.neuman.dev](https://aiup.neuman.dev) · [GitHub](https://github.com/travisjneuman/aiup) |
-| [ndev.t3code](#ndevt3code) | In development · Open source | My T3 Code fork that adds ChatGPT as a built-in desktop surface. | [Fork](https://github.com/travisjneuman/t3code) · [Original T3 Code](https://github.com/pingdotgg/t3code) |
+| [aiup](#aiup) | Active · Open source | A local-first Rust tool and fleet manager for macOS, Linux, and Windows, with a built-in terminal catalog. | [aiup.neuman.dev](https://aiup.neuman.dev) · [GitHub](https://github.com/travisjneuman/aiup) |
+| [ndev.t3code](#ndevt3code) | In development · Open source | Unofficial T3 Code fork tracking upstream with separable add-ons: Command Center, MCP hub, session search, and archive. | [Fork](https://github.com/travisjneuman/t3code) · [Original T3 Code](https://github.com/pingdotgg/t3code) |
 | [tjn.claude/](#tjnclaude) | Maintained · Open source | My Claude Code setup of skills, agents, and guardrails. I mostly use Codex now; this stays up as a reference. | [claude.travisjneuman.com](https://claude.travisjneuman.com) · [GitHub](https://github.com/travisjneuman/.claude) |
 | [thedeadrobot](#thedeadrobot) | Live (Auto-posting paused) · Private code | An AI news bot that ran on free tiers for $0 a month until X's API pricing change ended free posting. | [thedeadrobot.com](https://thedeadrobot.com) · [Case study](https://travisjneuman.com/projects/thedeadrobot/) |
 | [Homelab](#homelab) | Active · Private | Hardware I own, run like production: virtualization, networking, monitoring, and backups. |  |
@@ -208,12 +212,12 @@ Picks up where Cmd+Shift+3/4/5 stops. The original screenshot goes into Photos, 
 
 ### [aiup](https://aiup.neuman.dev)
 
-![macOS](https://img.shields.io/badge/macOS-14%2B-000000?style=flat-square&logo=apple&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-3%2B-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![fzf](https://img.shields.io/badge/fzf-TUI-475569?style=flat-square)
+![Rust](https://img.shields.io/badge/Rust-B7410E?style=flat-square&logo=rust&logoColor=white)
+![Ratatui](https://img.shields.io/badge/Ratatui-TUI-475569?style=flat-square)
+![macOS, Linux, Windows](https://img.shields.io/badge/macOS_%2F_Linux_%2F_Windows-000000?style=flat-square)
 
 <!-- showcase:prose-aiup:start (generated by scripts/showcase/sync-showcase.mjs) -->
-A terminal tool manager for the AI and developer tools on my Mac. It scans what's installed, keeps a reviewed catalog of 131 tools, and lets you browse it with fzf. Nothing installs, updates, or gets removed without a review step, and the inventory never leaves your machine. The launcher checks that the runtime and catalog match before switching versions and keeps the last one for recovery. [GitHub](https://github.com/travisjneuman/aiup)
+A single native Rust binary for managing AI and developer tools on macOS, Linux, and Windows, on one computer or across a fleet. It scans what's installed, tracks a curated catalog of 300 tools in a built-in Ratatui terminal UI, and keeps your inventory on your machine. Supports dry runs, npm provenance checks, Homebrew attestations, and signed self-updates. [GitHub](https://github.com/travisjneuman/aiup)
 <!-- showcase:prose-aiup:end -->
 
 ---
@@ -223,7 +227,7 @@ A terminal tool manager for the AI and developer tools on my Mac. It scans what'
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Electron](https://img.shields.io/badge/Electron-Desktop-47848F?style=flat-square&logo=electron&logoColor=white)
 
-My fork of [T3 Code](https://github.com/pingdotgg/t3code), the open-source app for driving coding agents. It adds ChatGPT as a built-in desktop surface with a persistent session, controlled navigation, explicit downloads, and its own update and data storage so it doesn't collide with the upstream app. Keeping a big fork in sync with upstream is most of the work. Still in development.
+My unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) (not affiliated with T3 Tools, Inc.), the open-source app for driving coding agents. It tracks upstream and layers separable add-ons with minimal hooks: Command Center, multi-agent and Hermes integration, worker delegation, cold archive and auto-compaction, session search and export, an MCP hub, and isolated app storage and updates so it stays separate from the upstream app. Still in development.
 
 ---
 
@@ -292,6 +296,7 @@ A one-page portfolio I built for my sister. One HTML file, one CSS file, self-ho
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
@@ -313,6 +318,7 @@ A one-page portfolio I built for my sister. One HTML file, one CSS file, self-ho
 ![Astro](https://img.shields.io/badge/Astro-FF5D01?style=flat-square&logo=astro&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&logo=pwa&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white)
 ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white)
 
 <br/>
@@ -326,6 +332,7 @@ A one-page portfolio I built for my sister. One HTML file, one CSS file, self-ho
 ![DOMPurify](https://img.shields.io/badge/DOMPurify-2563EB?style=flat-square)
 ![Lenis](https://img.shields.io/badge/Lenis-64748B?style=flat-square)
 ![Next Themes](https://img.shields.io/badge/Next_Themes-334155?style=flat-square&logo=nextdotjs&logoColor=white)
+![Ratatui](https://img.shields.io/badge/Ratatui-475569?style=flat-square)
 
 <br/>
 <sub><strong>State, Data Viz & Canvas</strong></sub><br/>
@@ -572,9 +579,9 @@ A one-page portfolio I built for my sister. One HTML file, one CSS file, self-ho
 
 **Dev experiments, homelab builds, golf rounds, and favorite moments with Franklin 🐕**
 
-<a href="https://youtube.com/@travisjneuman"><img src="https://img.shields.io/badge/@travisjneuman-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="32" alt="YouTube"></a>
-<a href="https://x.com/travisjneuman"><img src="https://img.shields.io/badge/@travisjneuman-000000?style=for-the-badge&logo=x&logoColor=white" height="38" alt="X"></a>
-<a href="https://instagram.com/travisjneuman"><img src="https://img.shields.io/badge/@travisjneuman-E4405F?style=for-the-badge&logo=instagram&logoColor=white" height="32" alt="Instagram"></a>
+<a href="https://youtube.com/@travisjneuman"><img src="https://img.shields.io/badge/@travisjneuman-FF0000?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" height="32" alt="YouTube: @travisjneuman" /></a>
+<a href="https://x.com/travisjneuman"><img src="https://img.shields.io/badge/@travisjneuman-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" height="38" alt="X: @travisjneuman" /></a>
+<a href="https://instagram.com/travisjneuman"><img src="https://img.shields.io/badge/@travisjneuman-E4405F?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" height="32" alt="Instagram: @travisjneuman" /></a>
 
 </div>
 
@@ -583,7 +590,7 @@ A one-page portfolio I built for my sister. One HTML file, one CSS file, self-ho
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/travisjneuman/travisjneuman/output/github-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/travisjneuman/travisjneuman/output/github-snake.svg" />
-    <img alt="github-snake" src="https://raw.githubusercontent.com/travisjneuman/travisjneuman/output/github-snake.svg" />
+    <img alt="GitHub contribution graph snake animation" src="https://raw.githubusercontent.com/travisjneuman/travisjneuman/output/github-snake.svg" />
   </picture>
 </div>
 
@@ -591,7 +598,7 @@ A one-page portfolio I built for my sister. One HTML file, one CSS file, self-ho
 
 <div align="center">
   <a href="https://travisjneuman.com">
-    <img src="./assets/logos/tjn-logo.png" width="80" alt="TJN" />
+    <img src="./assets/logos/tjn-logo.png" width="80" alt="Travis J. Neuman logo" />
   </a>
   <br /><br />
 

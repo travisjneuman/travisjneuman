@@ -6,7 +6,7 @@
 Use only this repository's existing canonical live checkout. Dirty or divergent state alone does not block synchronization: inspect changed paths and ownership, then fast-forward or make a guarded non-destructive merge when work is disjoint. Stop only the affected history/publication operation for an actual conflict, detachment, unsafe history, or risk of overwriting or publishing incomplete work; never discard unrelated changes. Do not create a clone, fork, worktree, feature branch, full repository/workspace copy, or external dependency/build environment to bypass a blocker. Never place repositories, worktrees, workspace copies, package installations, builds, or development servers under `/tmp` or `/private/tmp`, including aliases that resolve there. Small, bounded non-repository temporary files remain allowed. Load the Agent Operating Layer `workspace-scratch-storage-policy` contract through the workspace registry when available.
 
 
-Last updated: 2026-07-02
+Last updated: 2027-01-02
 
 ## Project overview
 
@@ -117,7 +117,9 @@ The README is read as Travis's own voice. Keep it that way:
 - Prefer enhancement and accuracy polish over full rewrites unless Travis
   explicitly approves a replacement.
 - Keep GitHub profile README rendering compatible with GitHub-flavored Markdown
-  and GitHub's profile README behavior.
+  and GitHub's profile README behavior. Use `<picture>` with
+  `prefers-color-scheme` for theme-sensitive visuals (cards, hero typing SVG,
+  and contribution snake) and descriptive `alt` text on every image.
 - Preserve existing documentation, assets, and workflows. Do not delete docs,
   media, or generated/profile assets unless Travis explicitly asks.
 - `AGENTS.md` is the canonical instruction file; any `CLAUDE.md` is only a thin
@@ -162,10 +164,13 @@ The README is read as Travis's own voice. Keep it that way:
 
 ## Workflow and automation constraints
 
-- The existing snake animation workflow is historically approved/restored. Do not
-  disable, delete, or mutate it without reviewing workflow history, current file
-  contents, relevant project notes, quota impact, and getting current-session
-  approval for the exact change.
+- The existing snake animation workflow (`.github/workflows/snake.yml`) is
+  historically approved/restored and runs on daily schedule (`0 0 * * *`) or
+  `workflow_dispatch` only (no `push` trigger). Keep shallow checkout
+  (`fetch-depth: 1`, `persist-credentials: false`) and job-scoped
+  `contents: write` permissions. Do not disable, delete, or expand its triggers
+  without reviewing workflow history, current file contents, quota impact, and
+  getting current-session approval for the exact change.
 - Do not create new GitHub Actions, scheduled CI, deployments, or other
   quota-consuming automation from this repo without explicit current-session
   approval.

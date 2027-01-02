@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Prepare staged card media on TJN-DESK through desk-run.ps1, without a browser.
+// Prepare staged card media on the designated media host through its private job runner, without a browser.
 //   node scripts/cards/prepare-media.mjs <id> <dark-copy> <light-copy> [logo-copy] \
 //     [--logo-sha256=<source-hash>] [--sharp-module=/existing/node_modules/sharp]
 // Inputs must already be copied inside TJN_MEDIA_WORK. Outputs are new job files

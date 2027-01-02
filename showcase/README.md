@@ -319,8 +319,9 @@ and modules from facts and removes the unverified concept-guide total. Fantasy
 matchups are historical unique matches through 2025, excluding 2026; curated
 facts correct the old 1,800+ claim to 1,700+ for 1,724 matches. Saved historical
 archive/cost figures keep their evidence dates and qualifiers; copying is not a
-fresh count. The aiup background claim still needs the producing repo's reviewed
-architectural definition, not a consumer's grep.
+fresh count. `aiup` supplies a reviewed manual background-daemon definition in
+its own `showcase.json` (`docs/notify.md`) alongside its curated Rust/Ratatui
+catalog count.
 
 Card rendering and media preparation are separate owner-controlled steps. These
 facts repairs do not imply that screenshots or SVG assets have been refreshed.

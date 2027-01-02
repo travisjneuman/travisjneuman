@@ -3,9 +3,9 @@
 //
 //   node scripts/cards/generate-cards.mjs --card=<id> [--card=<id> ...]
 //
-// Run only through desk-run.ps1 on TJN-DESK. Reads canonical
-// showcase/projects.json and staged TJN_MEDIA_WORK/assets/cards/src/ inputs
-// (fonts, <id>-dark.jpg, <id>-light.jpg, optional <id>-logo.png).
+// Run only on the designated media host through its private job runner. Reads
+// canonical showcase/projects.json and staged TJN_MEDIA_WORK/assets/cards/src/
+// inputs (fonts, <id>-dark.jpg, <id>-light.jpg, optional <id>-logo.png).
 // Writes only selected assets/cards/<id>-{dark,light}.svg inside that job.
 // Stage asset copies first; source logos are copy-only and SHA256-checked.
 // No dependencies. See scripts/cards/README.md.
